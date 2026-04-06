@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Javascript Assignment Chapter 49 to 52</title>
+</head>
+<body>
+
+<!-- question no 1 -->
+<h2>Signup Form</h2>
+
+<form id="form">
+  Name: <input type="text" id="name"><br><br>
+  Email: <input type="email" id="email"><br><br>
+  <button type="submit">Submit</button>
+</form>
+
+<h3>Output:</h3>
+<p id="output"></p>
+
+<hr>
+
+<!-- question no 2 -->
+<h2>Read More / Read Less</h2>
+
+<p>
+  Ali wanted to learn coding, but at first, he failed many times.
+  <span id="more" style="display:none;">
+   His programs did not work, and he felt upset. Still, he did not give up. He kept practicing every day. After some time, he improved and finally created his first project. Ali learned that success comes with patience and hard work.
+  </span>
+</p>
+
+<button onclick="readMore()" id="btn">Read More</button>
+
+<hr>
+
+<!-- question no 3 -->
+<h2>Add Student</h2>
+
+Name: <input type="text" id="sname">
+Age: <input type="number" id="sage">
+<button onclick="addStudent()">Add</button>
+
+<br><br>
+
+<table border="1" id="table">
+  <tr>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Actions</th>
+  </tr>
+</table>
+
+<script>
+    //  question 1 js
+document.getElementById("form").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+
+  document.getElementById("output").innerHTML =
+    "Name: " + name + "<br>Email: " + email;
+});
+
+// question 2 js
+function readMore() {
+  let more = document.getElementById("more");
+  let btn = document.getElementById("btn");
+
+  if (more.style.display === "none") {
+    more.style.display = "inline";
+    btn.innerText = "Read Less";
+  } else {
+    more.style.display = "none";
+    btn.innerText = "Read More";
+  }
+}
+
+// question 3 js
+function addStudent() {
+  let name = document.getElementById("sname").value;
+  let age = document.getElementById("sage").value;
+
+  let table = document.getElementById("table");
+  let row = table.insertRow();
+
+  row.insertCell(0).innerHTML = name;
+  row.insertCell(1).innerHTML = age;
+
+  row.insertCell(2).innerHTML =
+    `<button onclick="editRow(this)">Edit</button>
+     <button onclick="deleteRow(this)">Delete</button>`;
+}
+
+function deleteRow(btn) {
+  btn.parentNode.parentNode.remove();
+}
+
+function editRow(btn) {
+  let row = btn.parentNode.parentNode;
+
+  let name = row.cells[0].innerHTML;
+  let age = row.cells[1].innerHTML;
+
+  document.getElementById("sname").value = name;
+  document.getElementById("sage").value = age;
+
+  row.remove();
+}
+
+</script>
+</body>
+</html>
